@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User dietary preferences, daily macro targets, weekly budget goal, and food upload counter.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "dietaryTags": {
+          "type": "array",
+          "description": "Selected dietary preferences (max 12 tags)."
+        },
+        "allergies": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "dailyCalorieGoal": {
+          "type": "integer"
+        },
+        "dailyProteinGoal": {
+          "type": "integer"
+        },
+        "dailyCarbGoal": {
+          "type": "integer"
+        },
+        "dailyFatGoal": {
+          "type": "integer"
+        },
+        "weeklyBudgetGoal": {
+          "type": "number"
+        },
+        "uploadCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "dietaryTags",
+        "allergies",
+        "dailyCalorieGoal",
+        "dailyProteinGoal",
+        "dailyCarbGoal",
+        "dailyFatGoal",
+        "weeklyBudgetGoal",
+        "uploadCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Recipe": {
+      "title": "Recipe",
+      "description": "Analyzed food photo, pantry remix, or recommended dish saved to the user's digital cookbook or upload history.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "snack"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["upload", "pantry_remix", "discovery"]
+        },
+        "prepMinutes": {
+          "type": "integer"
+        },
+        "servings": {
+          "type": "integer"
+        },
+        "estimatedCost": {
+          "type": "number"
+        },
+        "calories": {
+          "type": "integer"
+        },
+        "protein": {
+          "type": "number"
+        },
+        "carbs": {
+          "type": "number"
+        },
+        "fat": {
+          "type": "number"
+        },
+        "fiber": {
+          "type": "number"
+        },
+        "ingredients": {
+          "type": "array",
+          "description": "List of ingredient objects with name, amount, and estimatedCost (1-30 items)."
+        },
+        "ingredientNames": {
+          "type": "array",
+          "description": "Normalized ingredient names for pantry remixing (1-30 items)."
+        },
+        "steps": {
+          "type": "array",
+          "description": "1 to 8 numbered cooking steps with pictograph key."
+        },
+        "dietaryTags": {
+          "type": "array",
+          "description": "Up to 12 dietary tags."
+        },
+        "imageThumb": {
+          "type": "string",
+          "maxLength": 150000
+        },
+        "isSavedToCookbook": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "subtitle",
+        "mealType",
+        "source",
+        "prepMinutes",
+        "servings",
+        "estimatedCost",
+        "calories",
+        "protein",
+        "carbs",
+        "fat",
+        "fiber",
+        "ingredients",
+        "ingredientNames",
+        "steps",
+        "dietaryTags",
+        "imageThumb",
+        "isSavedToCookbook",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Single logged meal entry on the user's weekly calendar tracker.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "mealSlot": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "snack"]
+        },
+        "recipeId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "servings": {
+          "type": "number"
+        },
+        "calories": {
+          "type": "integer"
+        },
+        "protein": {
+          "type": "number"
+        },
+        "carbs": {
+          "type": "number"
+        },
+        "fat": {
+          "type": "number"
+        },
+        "estimatedCost": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "dateKey",
+        "mealSlot",
+        "recipeId",
+        "title",
+        "servings",
+        "calories",
+        "protein",
+        "carbs",
+        "fat",
+        "estimatedCost",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user preferences, macro targets, and upload count."
+    },
+    "/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/Recipe" },
+      "description": "User-owned analyzed dishes and saved cookbook recipes."
+    },
+    "/mealLogs/{logId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "User-owned weekly calendar meal and macro logs."
+    }
+  }
+}
